@@ -1,0 +1,180 @@
+devel@pi4-50:~/pshell/build-rp2350 $ make clean; make
+[  1%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/bio.c.o
+[  2%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/cio.c.o
+[  2%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/dwt.c.o
+[  3%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/event.c.o
+[  4%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/function_list.c.o
+[  4%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/image.c.o
+[  5%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/invert.c.o
+[  6%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/j2k.c.o
+[  7%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/mct.c.o
+[  7%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/openjpeg.c.o
+[  8%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/opj_clock.c.o
+[  9%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/opj_malloc.c.o
+[  9%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/pi.c.o
+[ 10%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/rd-wr-ops.c.o
+[ 11%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/t1.c.o
+[ 11%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/tcd.c.o
+[ 12%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/tgt.c.o
+[ 13%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/thread.c.o
+[ 13%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/dwtlift.c.o
+/home/devel/pshell/openjpeg/openjpeg-lib/dwtlift.c: In function 'lift_config':
+/home/devel/pshell/openjpeg/openjpeg-lib/dwtlift.c:1135:17: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+ 1135 |         lclip = (char *)*bufferptr;
+      |                 ^
+[ 15%] Linking C static library libopenjp2.a
+[ 15%] Built target openjp2
+[ 15%] Building ASM object pico-sdk/src/rp2350/boot_stage2/CMakeFiles/bs2_default.dir/compile_time_choice.S.o
+[ 16%] Linking ASM executable bs2_default.elf
+[ 16%] Built target bs2_default
+[ 17%] Generating bs2_default.bin
+[ 17%] Generating bs2_default_padded_checksummed.S
+[ 18%] Building ASM object pico-sdk/src/rp2350/boot_stage2/CMakeFiles/bs2_default_library.dir/bs2_default_padded_checksummed.S.o
+[ 18%] Built target bs2_default_library
+[ 19%] Building C object CMakeFiles/pshell.dir/shell.c.o
+/home/devel/pshell/shell.c: In function 'j2k_cmd':
+/home/devel/pshell/shell.c:727:12: warning: assignment to 'char *' from incompatible pointer type 'bitmap_header *' [-Wincompatible-pointer-types]
+  727 |     bufptr = hp;
+      |            ^
+/home/devel/pshell/shell.c:739:18: warning: assignment to 'char *' from incompatible pointer type 'bitmap_header *' [-Wincompatible-pointer-types]
+  739 |     s1.bufferptr = hp;
+      |                  ^
+/home/devel/pshell/shell.c: In function 'pshell':
+/home/devel/pshell/shell.c:1469:7: warning: implicit declaration of function 'vTaskDelay' [-Wimplicit-function-declaration]
+ 1469 |       vTaskDelay (35000);
+      |       ^~~~~~~~~~
+In file included from /home/devel/pshell/shell.c:36:
+/home/devel/pshell/comprogs.h: At top level:
+/home/devel/pshell/comprogs.h:57:17: warning: array 'a' assumed to have one element
+   57 | const short int a[];
+      |                 ^
+[ 20%] Building C object CMakeFiles/pshell.dir/littlefs/module/lfs.c.o
+[ 20%] Building C object CMakeFiles/pshell.dir/littlefs/module/lfs_util.c.o
+[ 21%] Building C object CMakeFiles/pshell.dir/disassembler/armdisasm.c.o
+[ 22%] Building C object CMakeFiles/pshell.dir/flashio/io.c.o
+[ 22%] Building C object CMakeFiles/pshell.dir/vi/vi.c.o
+[ 23%] Building C object CMakeFiles/pshell.dir/cc/cc.c.o
+[ 24%] Building C object CMakeFiles/pshell.dir/cc/cc_malloc.c.o
+[ 25%] Building C object CMakeFiles/pshell.dir/cc/cc_peep.c.o
+[ 25%] Building ASM object CMakeFiles/pshell.dir/cc/cc_printf.S.o
+[ 26%] Building C object CMakeFiles/pshell.dir/misc/readln.c.o
+[ 27%] Building C object CMakeFiles/pshell.dir/misc/tar.c.o
+[ 27%] Building C object CMakeFiles/pshell.dir/misc/tests.c.o
+[ 29%] Building C object CMakeFiles/pshell.dir/xymodem/xmodem.c.o
+[ 30%] Building C object CMakeFiles/pshell.dir/xymodem/ymodem.c.o
+[ 30%] Building C object CMakeFiles/pshell.dir/xymodem/crc16.c.o
+[ 31%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/pico_stdlib/stdlib.c.o
+[ 32%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/hardware_gpio/gpio.c.o
+[ 32%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2350/pico_platform/platform.c.o
+[ 33%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/pico_platform_common/common.c.o
+[ 34%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/pico_platform_panic/panic.c.o
+[ 35%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/common/hardware_claim/claim.c.o
+[ 35%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/hardware_sync/sync.c.o
+[ 36%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/hardware_sync_spin_lock/sync_spin_lock.c.o
+[ 37%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/hardware_irq/irq.c.o
+[ 37%] Building ASM object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/hardware_irq/irq_handler_chain.S.o
+[ 38%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/common/pico_sync/sem.c.o
+[ 39%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/common/pico_sync/lock_core.c.o
+[ 39%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/common/pico_sync/mutex.c.o
+[ 40%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/common/pico_sync/critical_section.c.o
+[ 41%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/common/pico_time/time.c.o
+[ 41%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/common/pico_time/timeout_helper.c.o
+[ 43%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/hardware_timer/timer.c.o
+[ 44%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/common/pico_util/datetime.c.o
+[ 44%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/common/pico_util/pheap.c.o
+[ 45%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/common/pico_util/queue.c.o
+[ 46%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/hardware_uart/uart.c.o
+[ 47%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/hardware_clocks/clocks.c.o
+[ 47%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/hardware_pll/pll.c.o
+[ 48%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/hardware_vreg/vreg.c.o
+[ 49%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/hardware_watchdog/watchdog.c.o
+[ 49%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/hardware_ticks/ticks.c.o
+[ 50%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/pico_bootrom/bootrom.c.o
+[ 51%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/pico_bootrom/bootrom_lock.c.o
+[ 51%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/hardware_boot_lock/boot_lock.c.o
+[ 52%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/pico_flash/flash.c.o
+[ 53%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/hardware_xosc/xosc.c.o
+[ 53%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/hardware_divider/divider.c.o
+[ 54%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/pico_runtime/runtime.c.o
+[ 55%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/pico_runtime_init/runtime_init.c.o
+[ 56%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/pico_runtime_init/runtime_init_clocks.c.o
+[ 56%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/pico_runtime_init/runtime_init_stack_guard.c.o
+[ 58%] Building ASM object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/pico_bit_ops/bit_ops_aeabi.S.o
+[ 59%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/pico_divider/divider_compiler.c.o
+[ 59%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/pico_double/double_math.c.o
+[ 60%] Building ASM object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/pico_double/double_aeabi_dcp.S.o
+[ 61%] Building ASM object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/pico_double/double_fma_dcp.S.o
+[ 61%] Building ASM object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/pico_double/double_sci_m33.S.o
+[ 62%] Building ASM object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/pico_double/double_conv_m33.S.o
+[ 63%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/pico_float/float_math.c.o
+[ 63%] Building ASM object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/pico_float/float_conv32_vfp.S.o
+[ 64%] Building ASM object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/pico_float/float_common_m33.S.o
+[ 65%] Building ASM object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/pico_float/float_sci_m33_vfp.S.o
+[ 65%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/pico_malloc/malloc.c.o
+[ 66%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/pico_atomic/atomic.c.o
+[ 67%] Building CXX object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/pico_cxx_options/new_delete.cpp.o
+[ 68%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/pico_standard_binary_info/standard_binary_info.c.o
+[ 68%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/pico_printf/printf.c.o
+[ 69%] Building ASM object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/pico_crt0/crt0.S.o
+[ 70%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/pico_clib_interface/newlib_interface.c.o
+[ 70%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/pico_stdio/stdio.c.o
+[ 72%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/pico_stdio_usb/reset_interface.c.o
+[ 73%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/pico_stdio_usb/stdio_usb.c.o
+[ 73%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/pico_stdio_usb/stdio_usb_descriptors.c.o
+[ 74%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/pico_unique_id/unique_id.c.o
+[ 75%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/hardware_flash/flash.c.o
+[ 75%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/hardware_xip_cache/xip_cache.c.o
+[ 76%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/lib/tinyusb/src/portable/raspberrypi/rp2040/dcd_rp2040.c.o
+[ 77%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/lib/tinyusb/src/portable/raspberrypi/rp2040/rp2040_usb.c.o
+[ 78%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/lib/tinyusb/src/device/usbd.c.o
+[ 78%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/lib/tinyusb/src/device/usbd_control.c.o
+[ 79%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/lib/tinyusb/src/class/audio/audio_device.c.o
+[ 80%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/lib/tinyusb/src/class/cdc/cdc_device.c.o
+[ 80%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/lib/tinyusb/src/class/dfu/dfu_device.c.o
+[ 81%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/lib/tinyusb/src/class/dfu/dfu_rt_device.c.o
+[ 82%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/lib/tinyusb/src/class/hid/hid_device.c.o
+[ 82%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/lib/tinyusb/src/class/midi/midi_device.c.o
+[ 83%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/lib/tinyusb/src/class/msc/msc_device.c.o
+[ 84%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/lib/tinyusb/src/class/net/ecm_rndis_device.c.o
+[ 84%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/lib/tinyusb/src/class/net/ncm_device.c.o
+[ 86%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/lib/tinyusb/src/class/usbtmc/usbtmc_device.c.o
+[ 87%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/lib/tinyusb/src/class/vendor/vendor_device.c.o
+[ 87%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/lib/tinyusb/src/class/video/video_device.c.o
+[ 88%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/lib/tinyusb/src/tusb.c.o
+[ 89%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/lib/tinyusb/src/common/tusb_fifo.c.o
+[ 90%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/pico_fix/rp2040_usb_device_enumeration/rp2040_usb_device_enumeration.c.o
+[ 90%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/pico_rand/rand.c.o
+[ 91%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/hardware_adc/adc.c.o
+[ 92%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/hardware_i2c/i2c.c.o
+[ 92%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/hardware_spi/spi.c.o
+[ 93%] Building C object CMakeFiles/pshell.dir/home/devel/pico2/pico-sdk/src/rp2_common/hardware_dma/dma.c.o
+[ 94%] Building C object CMakeFiles/pshell.dir/lifting/lifting-lib/lifting.c.o
+/home/devel/pshell/lifting/lifting-lib/lifting.c: In function 'singlelift':
+/home/devel/pshell/lifting/lifting-lib/lifting.c:3:9: warning: implicit declaration of function 'printf' [-Wimplicit-function-declaration]
+    3 |         printf("in singlelift \n");
+      |         ^~~~~~
+/home/devel/pshell/lifting/lifting-lib/lifting.c:1:1: note: include '<stdio.h>' or provide a declaration of 'printf'
+  +++ |+#include <stdio.h>
+    1 | void    singlelift(short int rb, short int w, short int * const ibuf, short int * const obuf) {
+/home/devel/pshell/lifting/lifting-lib/lifting.c:3:9: warning: incompatible implicit declaration of built-in function 'printf' [-Wbuiltin-declaration-mismatch]
+    3 |         printf("in singlelift \n");
+      |         ^~~~~~
+/home/devel/pshell/lifting/lifting-lib/lifting.c:3:9: note: include '<stdio.h>' or provide a declaration of 'printf'
+/home/devel/pshell/lifting/lifting-lib/lifting.c: In function 'ilift':
+/home/devel/pshell/lifting/lifting-lib/lifting.c:70:9: warning: incompatible implicit declaration of built-in function 'printf' [-Wbuiltin-declaration-mismatch]
+   70 |         printf("in ilift \n");
+      |         ^~~~~~
+/home/devel/pshell/lifting/lifting-lib/lifting.c:70:9: note: include '<stdio.h>' or provide a declaration of 'printf'
+/home/devel/pshell/lifting/lifting-lib/lifting.c: In function 'lifting':
+/home/devel/pshell/lifting/lifting-lib/lifting.c:136:9: warning: incompatible implicit declaration of built-in function 'printf' [-Wbuiltin-declaration-mismatch]
+  136 |         printf("ip = 0x%x tp = 0x%x \n",ip,tp);
+      |         ^~~~~~
+/home/devel/pshell/lifting/lifting-lib/lifting.c:136:9: note: include '<stdio.h>' or provide a declaration of 'printf'
+[ 94%] Building C object CMakeFiles/pshell.dir/klt/klt-lib/selectGoodFeatures.c.o
+[ 95%] Building C object CMakeFiles/pshell.dir/klt/klt-lib/pyramid.c.o
+[ 96%] Building C object CMakeFiles/pshell.dir/klt/klt-lib/convolve.c.o
+[ 96%] Building C object CMakeFiles/pshell.dir/klt/klt-lib/error.c.o
+[ 97%] Building C object CMakeFiles/pshell.dir/klt/klt-lib/klt.c.o
+[ 98%] Building C object CMakeFiles/pshell.dir/klt/klt-lib/klt_util.c.o
+[100%] Linking CXX executable pshell.elf
+[100%] Built target pshell
