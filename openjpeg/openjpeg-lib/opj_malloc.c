@@ -29,6 +29,7 @@
  * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
  * POSSIBILITY OF SUCH DAMAGE.
  */
+#include <stdlib.h>
 #define OPJ_SKIP_POISON
 #include "opj_includes.h"
 
@@ -58,7 +59,7 @@ static INLINE void *opj_aligned_alloc_n(size_t alignment, size_t size)
      * This function was introduced in POSIX 1003.1d. Although this function is
      * superseded by aligned_alloc, it is more portable to older POSIX systems
      * that do not support ISO C11.  */
-    if (posix_memalign(&ptr, alignment, size)) {
+    if (aligned_alloc( alignment, size)) {
         ptr = NULL;
     }
     /* older linux */

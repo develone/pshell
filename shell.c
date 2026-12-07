@@ -643,7 +643,7 @@ P5
   printf ("%d \n", fs_file_open (&out, argv[2], LFS_O_WRONLY | LFS_O_CREAT));
   //lfsfile_write (&out, outstr, charsent);
   fs_file_close (&out);
-  //lift_config(&s1);
+  lift_config(&s1);
 }
 
  
