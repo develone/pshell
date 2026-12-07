@@ -20,9 +20,13 @@ add_library(openjp2
     ${CMAKE_CURRENT_LIST_DIR}/openjpeg-lib/invert.h
     ${CMAKE_CURRENT_LIST_DIR}/openjpeg-lib/j2k.c
     ${CMAKE_CURRENT_LIST_DIR}/openjpeg-lib/j2k.h
+    ${CMAKE_CURRENT_LIST_DIR}/openjpeg-lib/jp2.c
+    ${CMAKE_CURRENT_LIST_DIR}/openjpeg-lib/jp2.h
     ${CMAKE_CURRENT_LIST_DIR}/openjpeg-lib/mct.c
-    #${CMAKE_CURRENT_LIST_DIR}/openjpeg-lib/mct.c 
-    #${CMAKE_CURRENT_LIST_DIR}/openjpeg-lib/mct_inl.h 
+    #${CMAKE_CURRENT_LIST_DIR}/openjpeg-lib/mct.h 
+    ${CMAKE_CURRENT_LIST_DIR}/openjpeg-lib/mqc.c
+    #${CMAKE_CURRENT_LIST_DIR}/openjpeg-lib/mqc.h 
+    #${CMAKE_CURRENT_LIST_DIR}/openjpeg-lib/mc_inl.h 
     ${CMAKE_CURRENT_LIST_DIR}/openjpeg-lib/openjpeg.c
     ${CMAKE_CURRENT_LIST_DIR}/openjpeg-lib/openjpeg.h 
     ${CMAKE_CURRENT_LIST_DIR}/openjpeg-lib/opj_clock.c
@@ -47,6 +51,8 @@ add_library(openjp2
     ${CMAKE_CURRENT_LIST_DIR}/openjpeg-lib/rd-wr-ops.c
     ${CMAKE_CURRENT_LIST_DIR}/openjpeg-lib/t1.c
     ${CMAKE_CURRENT_LIST_DIR}/openjpeg-lib/t1.h
+    ${CMAKE_CURRENT_LIST_DIR}/openjpeg-lib/t2.c
+    ${CMAKE_CURRENT_LIST_DIR}/openjpeg-lib/t2.h
     ${CMAKE_CURRENT_LIST_DIR}/openjpeg-lib/t1_luts.h
 
     ${CMAKE_CURRENT_LIST_DIR}/openjpeg-lib/tcd.c
