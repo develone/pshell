@@ -426,5 +426,18 @@ hp 0x2000c9f0
                                                                                 
    12544 lena_rgb_64.bmp                                                        
     8064 test.j2k
-    
- 
+
+devel@pi5-80:~ $ cd ultibowifi/
+devel@pi5-80:~/ultibowifi $ git pull
+Already up to date.
+
+devel@pi5-80:~/Desktop $ pcmanfm &
+pcmanfm-pi5-80.png
+ultibo-edition-pi5-80.png
+ultibo-edition-pi5-80-1.png
+ultibo-edition-pi5-80-2.png
+ultibo-edition-pi5-80-3.png
+
+
+devel@pi5-80:~/ultibowifi/src $ ./compile_ultibo.sh
+
