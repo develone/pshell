@@ -646,14 +646,121 @@ P5
   lift_config(&s1);
 }
 
- 
 static void
-j2k_cmd (void)
+Decoder_cmd (void)
 {
   if (check_mount (true))
     return;
 
-    printf (" %d  %s %s \n", argc, argv[1],argv[2]);
+    printf (" %d %d %d %s  \n", argc, argv[1], argv[2], argv[3]);
+    int da_x0, da_y0, da_x1, da_y1;
+    char ff[20]="test.j2k";
+    /*int n,loop;
+    bitmap_header* hp;
+    The values below are from the intial values set 
+    * struct CompressImage s1 = {6,1,60,0,25,1,24,196608,256,256,0};
+    * in header encode_decode.h
+    printf("values found encode_decpde.h\n");
+    printf("s1 0x%x \n",&s1);
+    printf("s1.dec %d \n",s1.dec);
+    printf("s1.enc %d \n",s1.enc);
+    printf("s1.TCP_DISTORATIO %d \n",s1.TCP_DISTORATIO);
+    printf("s1.CR %d \n",s1.CR);
+    printf("s1.flg %d \n",s1.flg); 
+    printf("s1.bpp %d \n",s1.bpp);
+    printf("s1.imgsz %d \n",s1.imgsz);
+    printf("s1.him %d \n",s1.him);
+    printf("s1.wim %d \n",s1.wim);    
+    printf("s1.bufferptr 0x%x \n\n",s1.bufferptr);*/
+    
+    /*The values below are from the intial values set 
+    * struct CompressImage s1 = {6,1,60,0,25,1,24,12288,64,64,0};
+    * in header encode_decode.h*/    
+    /*code above  is from fucnction lsklt above*/
+    
+    /*code below is from fucnction lsklt above
+    lfs_file_t in;
+    lfs_t lfs;  /*
+    //ptrs.inp_buf = ptrs.inpbuf;
+     
+    //if (lfsfile_open(&in, argv[1], LlfsO_RDONLY) < 0)
+    //printf("error in open\n");        
+
+    printf ("return of open %d\n", fs_file_open (&in, argv[3], LFS_O_RDONLY));
+    int l = fs_file_size (&in), charcnt = 0, charsent = 0;
+     
+    int ii = 0, jj = 0, flag;
+    char *bufptr;
+   
+    //char *outstrptr;
+    /*The bitmap_header is read to obtain the offset = hp->fileheader.dataoffset*/
+    //hp = malloc (sizeof(bitmap_header));
+	//printf("sizeof(bitmap_header) %d \n", sizeof(bitmap_header));
+    //l = sizeof(bitmap_header);
+    //fs_file_read (&in, hp, l);
+    //printf("number of header points %d \n",l);
+    /*
+    s1.bpp = hp->bitsperpixel;
+    printf("s1.bpp %d \n", s1.bpp);
+    s1.imgsz = hp->bitmapsize;
+    printf("s1.imgsz %d \n",s1.imgsz);
+    s1.him = hp->height;
+    s1.wim = hp->width;
+    printf("s1.him = %d s1.wim = %d\n",s1.him,s1.wim);
+    printf("hp->fileheader 0x%x\n",hp->fileheader);
+    printf("dataoffset 0x%x dataoffset %d\n",hp->fileheader.dataoffset,hp->fileheader.dataoffset);
+    unsigned int offset;
+    
+    offset = hp->fileheader.dataoffset;
+    printf("offset 0x%x \n",offset);
+    offset = offset - sizeof(bitmap_header);
+    /*The offset -  bitmap_header read
+    hp = malloc (offset);
+    l = offset;
+    fs_file_read (&in, hp,l);
+    printf("number of offset - sizeof(bitmap_header) points %d \n",l);
+    bufptr = hp;
+    for(l = 0;l < offset; l++) {
+        printf("0x%x ",*bufptr,bufptr);
+        
+        bufptr++;
+    }
+    printf("\n"); 
+    hp = malloc (s1.imgsz);
+    printf("hp 0x%x\n",hp);
+    l = s1.imgsz;
+    fs_file_read (&in, hp,l);
+    printf("number of RGB points %d \n",l);
+    s1.bufferptr = hp;
+    bufptr = s1.bufferptr;
+    printf("hp 0x%x s1.bufferptr 0x%x bufptr 0x%x \n",hp,s1.bufferptr,bufptr);
+    
+    for(l = 0;l < 16; l++) {
+        printf("0x%x ",*bufptr);
+        
+        bufptr++;
+    }
+    printf("\n");
+    
+    printf("hp 0x%x \n",hp);
+ 
+    da_x0 = 0;
+    da_y0 = 0;
+    da_x1 = s1.him;
+    da_y1= s1.wim;
+    printf("da_x0 %d da_y0 %d\n",da_x0,da_y0);
+    printf("da_x1 %d da_y1 %d ff %s\n",da_x1,da_y1,ff);*/
+    //lift_config(&s1);
+    decom_test(da_x0,da_y0,da_x1,da_y1,ff);
+    //fs_file_close(&in);    
+}
+static void
+Encoder_cmd (void)
+{
+  if (check_mount (true))
+    return;
+
+    printf (" %d  %s  \n", argc, argv[1]);
     int da_x0, da_y0, da_x1, da_y1;
     char ff[20]="test.j2k";
     int n,loop;
@@ -751,8 +858,8 @@ j2k_cmd (void)
     da_y1= s1.wim;
     printf("da_x0 %d da_y0 %d\n",da_x0,da_y0);
     printf("da_x1 %d da_y1 %d ff %s\n",da_x1,da_y1,ff);
-    //lift_config(&s1);
-    decom_test(da_x0,da_y0,da_x1,da_y1,ff);
+    lift_config(&s1);
+    //decom_test(da_x0,da_y0,da_x1,da_y1,ff);
     fs_file_close(&in);
 
 }
@@ -1362,7 +1469,8 @@ const cmd_t cmd_table[] = {
     {"yput",    yput_cmd,       "ymodem put a file (host->pico)"},
     {"dwt", dwt_cmd, "dwt lena_rgb_64.pgm"},
     {"klt", klt_cmd, "in out 1"},
-    {"j2k", j2k_cmd, "In File Out Frile Compression Ratio Compression 0 Decompression 1"},	
+    {"Decoder", Decoder_cmd, "X Y In File"},
+    {"Encoder", Encoder_cmd, "In File"},	
     {"#",       cmnt_cmd,       "comment line"},
 	{0}
 };

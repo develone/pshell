@@ -1,0 +1,430 @@
+Goal was to find the least powerful CPU to compute the JPEG2000.
+
+The repo openjpeg was the source of the C and headers used.  This currently 
+consists of 23 C files and 35 headers files.  
+Cmake is used to create the Makefiles for pshell and openjpeg with make used 
+in dwtlift-pi, while scripts are used to libs for ultibowifi.
+
+4 repos 1.) https://github.com/develone/openjpeg branch ultibo-052926, 
+2.) https://github.com/develone/dwtlift-pi, 3.)
+https://github.com/develone/pshell branch test-dev, and
+4.) https://github.com/develone/ultibowifi branch dwt are being tested on a RPi5 & RPi4 
+Raspbian Linux Book Worm, Raspberry pi-zero bare metal Ultibo, and Raspberry Pico2.
+
+Current status openjpeg compiles & working, dwtlift-pi compiles & working, 
+ultibowifi compiles & working, and pshell compiles and runs not producing desire
+results modications required. 
+ 
+It appears that j2k.c was modified
+devel@pi5-80:~/openjpeg/build/bin $ shasum ../../src/lib/openjp2/j2k.c
+4444ff8592340d65dd2549f63c35309eb727bc93  ../../src/lib/openjp2/j2k.c
+devel@pi5-80:~/openjpeg/build/bin $ shasum ~/dwtlift-pi/encode_decode/src/j2k.c
+422b3382991a60934988dc54b1b24f192b38fdba  /home/devel/dwtlift-pi/encode_decode/src/j2k.c
+The 2 lines below did not work
+./opj_compress -i lena_rgb_2048.bmp -r 25 -o test.j2k
+./opj_compress -i lena_rgb_256.bmp -r 25 -o test.j2k
+
+devel@pi5-80:~/openjpeg/build/bin $ git remote -v
+origin	https://github.com/develone/openjpeg.git (fetch)
+devel@pi5-80:~/openjpeg/build/bin $ git branch -a
+* ultibo-052926
+devel@pi5-80:~/openjpeg/build/bin $ git log
+commit 0fa0679bb41967a4f134131d9f429a13e4eb4782 (HEAD -> ultibo-052926, origin/ultibo-052926)
+Merge: 1a861cfa 8314119b
+Author: develone <develone@sbcglobal.net>
+Date:   Mon Dec 7 19:02:17 2026 -0700
+
+    Merge branch 'uclouvain:master' into ultibo-052926
+
+cd ~/openjpeg
+git branch -a
+git pull
+cd build/
+cmake ../
+make
+cd bin
+cp ~/dwtlift-pi/encode_decode/*.bmp .
+The 2 lines below did not work
+./opj_compress -i lena_rgb_2048.bmp -r 25 -o test.j2k
+./opj_compress -i lena_rgb_256.bmp -r 25 -o test.j2k
+
+./opj_compress -i lena_rgb_128.bmp -r 25 -o test.j2k
+./opj_compress -i lena_rgb_128.bmp -r 25 -o test-128.j2k
+./opj_compress -i lena_rgb_64.bmp -r 25 -o test-64.j2k
+./opj_decompress -i test-64.j2k -o lena-64.png
+./opj_decompress -i test-128.j2k -o lena-128.png
+
+devel@pi5-70:~/master-repos/openjpeg $ git remote -v
+origin	git@github.com:develone/openjpeg.git (fetch)
+devel@pi5-70:~/master-repos/openjpeg $ git branch -a
+* ultibo-052926
+  remotes/origin/HEAD -> origin/master
+devel@pi5-70:~/master-repos/openjpeg $ git log
+commit 0fa0679bb41967a4f134131d9f429a13e4eb4782 (HEAD -> ultibo-052926, origin/ultibo-052926)
+Merge: 1a861cfa 8314119b
+Author: develone <develone@sbcglobal.net>
+Date:   Mon Dec 7 19:02:17 2026 -0700
+
+    Merge branch 'uclouvain:master' into ultibo-052926
+
+devel@pi5-80:~/openjpeg/build/bin $ cd ~/dwtlift-pi/encode_decode/src/
+devel@pi5-80:~/dwtlift-pi/encode_decode/src $ git pull
+remote: Enumerating objects: 6, done.
+remote: Counting objects: 100% (6/6), done.
+remote: Compressing objects: 100% (3/3), done.
+remote: Total 4 (delta 1), reused 4 (delta 1), pack-reused 0 (from 0)
+Unpacking objects: 100% (4/4), 2.18 KiB | 1.09 MiB/s, done.
+From https://github.com/develone/dwtlift-pi
+   1e5d06b..998c71e  main       -> origin/main
+Updating 1e5d06b..998c71e
+Fast-forward
+ doc/shasums-dwtlift-pi.txt | 62 ++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 62 insertions(+)
+ create mode 100644 doc/shasums-dwtlift-pi.txt
+ devel@pi5-80:~/dwtlift-pi/encode_decode/src $ git remote -v
+origin	https://github.com/develone/dwtlift-pi.git (fetch)
+origin	https://github.com/develone/dwtlift-pi.git (push)
+devel@pi5-80:~/dwtlift-pi/encode_decode/src $ git branch -a
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main
+  devel@pi5-80:~/dwtlift-pi/encode_decode/src $ git log
+commit 998c71e663953fd2383ae9d413accd743b08c60d (HEAD -> main, origin/main, origin/HEAD)
+Author: Edward Vidal Jr <develone@sbcglobal.net>
+Date:   Mon Dec 7 08:59:34 2026 -0700
+
+    update needed
+devel@pi5-80:~/dwtlift-pi/encode_decode/src $ make all ; make openjp2
+make: Nothing to be done for 'all'.
+ar rcs libopenjp2.a bio.o cio.o dwt.o event.o function_list.o image.o invert.o  j2k.o jp2.o mct.o mqc.o opj_clock.o opj_malloc.o openjpeg.o pi.o t1.o rd-wr-ops.o t2.o tcd.o  tgt.o thread.o  openjpeg.o  dwtlift.o
+ar t libopenjp2.a > libopenjp2_obj.txt
+objdump -d libopenjp2.a > libopenjp2.a.dis
+cp libopenjp2.a ../
+devel@pi5-80:~/dwtlift-pi/encode_decode/src $ cd ../  
+devel@pi5-80:~/dwtlift-pi/encode_decode $ make clean ; make all; make Encoder ;  make Decoder 
+rm -f *.o  Encoder Decoder
+gcc -c -g -I.     -c -o Encoder.o Encoder.c
+gcc -c -g -I.     -c -o Decoder.o Decoder.c
+gcc Encoder.o -L. -lopenjp2 -lm -o Encoder
+gcc  Decoder.o -L. -lopenjp2 -lm -o Decoder
+devel@pi5-80:~/dwtlift-pi/encode_decode $ rm -f test.j2k
+devel@pi5-80:~/dwtlift-pi/encode_decode $ ./Encoder lena_rgb_2048.bmp
+opening fname = lena_rgb_2048.bmp  in 0xe53742a0 
+hp 0xe5374890 *hp 0xe7fc9ec0 
+number of header points 1 
+n 1 
+s1.wim 2048 s1.him 2048 
+s1.bpp 24 
+s1.imgsz 12582912 
+Allocating memory for data
+s1.bufferptr 0xe89dc010    
+number of data points 12582912 
+loop 0 data 39 data 57 
+s1.bufferptr 0xe89dc010 *s1.bufferptr 0x39 
+loop 1 data 16 data 22 
+s1.bufferptr 0xe89dc011 *s1.bufferptr 0x16 
+loop 2 data 52 data 82 
+s1.bufferptr 0xe89dc012 *s1.bufferptr 0x52 
+loop 3 data 39 data 57 
+s1.bufferptr 0xe89dc013 *s1.bufferptr 0x39 
+loop 4 data 16 data 22 
+s1.bufferptr 0xe89dc014 *s1.bufferptr 0x16 
+loop 5 data 52 data 82 
+s1.bufferptr 0xe89dc015 *s1.bufferptr 0x52 
+loop 6 data 39 data 57 
+s1.bufferptr 0xe89dc016 *s1.bufferptr 0x39 
+loop 7 data 16 data 22 
+s1.bufferptr 0xe89dc017 *s1.bufferptr 0x16 
+s1,bufferptr 0xe89dc010 *s1.bufferptr 0x39 
+s1 0xafdc0168 
+s1.dec 6 
+s1.enc 1 
+s1.TCP_DISTORATIO 60 
+s1.CR 25 
+s1.flg 1 
+s1.bpp 24 
+s1.imgsz 12582912 
+s1.him 2048 
+s1.wim 2048 
+s1.*bufferptr  0xe89dc010 
+calling lift_config
+In lift_config 
+struct pointer passed s 0xafdc0168 
+dec 6 enc 1 TCP_DISTORATIO 60 
+bpp 24 flg 1 
+him 2048 wim 2048 
+CR 25 imgsz 12582912
+If lena_rgb_256.bmp the value displayed next should 56 
+data bufferptr 0xe89dc010 first byte 57 
+Hello Ultibo from C!! Called by Pascal size 12582912 pointer passed  e89dc010 starting compression: 0 seconds 0 useconds 0 
+in lift_config dec 6 enc 1 distoratio 60 bpp 24 CR 25 flg 1 him wim 20482048
+decomp 6 encode 1 
+In lift_config first byte 0x39
+bpp 24
+width 2048 height 2048 
+l_nb_tiles 1 l_data_size 12582912 
+0x39 0x16 0x52
+In test_tile_encoder creating J2k
+Compression time: 230 seconds 0 useconds 230 starting openjpeg
+[INFO] tile number 1 / 1
+Compression time: -615009 seconds 4 useconds -615013 
+back from lift_config
+free(): invalid next size (fast)
+Aborted
+devel@pi5-80:~/dwtlift-pi/encode_decode $ mv test.j2k test-2048.j2k
+devel@pi5-80:~/dwtlift-pi/encode_decode $ ./Decoder 2048 2048 test-2048.j2k 
+da_x1 2048 da_y1 2048 
+fname test-2048.j2k 
+address of argv[3] 0xcd23f3b0 
+da_x0 = 0 da_y0 = 0 da_x1 = 2048 da_y1 = 2048
+*ff = 0x74 ff_in= test-2048.j2k
+calling decom_test
+In decom_test called by C myTTDecoder.c test-2048.j2k 0 0 2048 2048 test-2048.j2k
+In decompress
+0 0 2048 2048 test-2048.j2k l_data_size 12582912 0x773ac010 
+Start decompression: -1796856780 seconds -1796738167 useconds -118613 starting openjpeg
+l_stream 0xdefc890
+In infile_format test-2048.j2k reader 0xdefd920
+test-2048.j2k l_nb_read 12 0xdefd920 0xff 0x4f 0xff 0x51 0x0 0x2f 0x0 0x0 0x0 0x0 0x8 0x0 
+[INFO] Start to read j2k main header (0).
+[INFO] Main header has been correctly decoded.
+[INFO] Setting decoding area to 0,0,2048,2048
+[INFO] Header of tile 1 / 1 has been read.
+Decompression time: 432102 seconds 2 useconds 432100 
+start writing: -17 seconds 0 useconds -17 starting openjpeg
+file name red data ptr 0x773ac010 size 4194304 
+file name green data ptr 0x77bac010 size 4194304 
+file name blue data ptr 0x777ac010 size 4194304 
+WR imagesize = 0xc00000 
+Wr bpp = 24 
+Wr xresolution = 2835 yresolution 2835 
+File writes: 429084 seconds 0 useconds 429084 starting openjpeg
+devel@pi5-80:~/dwtlift-pi/encode_decode $ ls -la test_wr.bmp 
+-rw-r--r-- 1 devel devel 12583034 Dec  8 08:56 test_wr.bmp 
+rgb.m
+clear
+fid = fopen('red','r'); im1 = fread(fid, [2048,inf], 'int8'); fclose(fid);
+fid = fopen('green','r'); im2 = fread(fid, [2048,inf], 'int8'); fclose(fid);
+fid = fopen('blue','r'); im3 = fread(fid, [2048,inf], 'int8'); fclose(fid);
+
+figure;
+imagesc(im1);
+colorbar
+colormap 'gray'
+title "Decoder red 12/08/26"
+
+figure;
+imagesc(im2);
+colorbar;
+colormap 'gray'
+title "Decoder green 12/08/26"
+
+figure;
+imagesc(im3);
+colorbar;
+colormap 'gray'
+title "Decoder blue 12/08/26"
+
+devel@pi5-80:~/dwtlift-pi/encode_decode $ octave
+octave:1> rgb
+
+devel@pi5-80:~ $ git clone -b test-dev --recursive  https://github.com/develone/pshell.git
+Cloning into 'pshell'...
+remote: Enumerating objects: 3676, done.
+remote: Counting objects: 100% (586/586), done.
+remote: Compressing objects: 100% (131/131), done.
+remote: Total 3676 (delta 517), reused 489 (delta 455), pack-reused 3090 (from 2)
+Receiving objects: 100% (3676/3676), 57.60 MiB | 7.32 MiB/s, done.
+Resolving deltas: 100% (2278/2278), done.
+Submodule 'littlefs/module' (https://github.com/littlefs-project/littlefs.git) registered for path 'littlefs/module'
+Cloning into '/home/devel/pshell/littlefs/module'...
+remote: Enumerating objects: 19433, done.        
+remote: Counting objects: 100% (5511/5511), done.        
+remote: Compressing objects: 100% (541/541), done.        
+remote: Total 19433 (delta 5189), reused 4970 (delta 4970), pack-reused 13922 (from 2)        
+Receiving objects: 100% (19433/19433), 13.47 MiB | 2.95 MiB/s, done.
+Resolving deltas: 100% (15169/15169), done.
+Submodule path 'littlefs/module': checked out 'd01280e64934a09ba16cac60cf9d3a37e228bb66'
+
+devel@pi5-80:~ $ cd pshell 
+devel@pi5-80:~/pshell $ nano cmpico2
+
+
+for the pico2 to come up on /dev/ACM0
+devel@pi5-80:~/pshell $ git diff cmpico2
+diff --git a/cmpico2 b/cmpico2
+index 9d30aaa..5160e09 100755
+--- a/cmpico2
++++ b/cmpico2
+@@ -1 +1 @@
+- cmake .. -DUSB_CONSOLE=0 -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350
++ cmake .. -DUSB_CONSOLE=1 -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350                                             
+devel@pi5-80:~/pshell $ cd build-rp2350/                                                                            
+devel@pi5-80:~/pshell/build-rp2350 $ ../cmpico2
+Using PICO_SDK_PATH from environment ('/home/devel/pico2/pico-sdk')
+PICO_SDK_PATH is /home/devel/pico2/pico-sdk
+Target board (PICO_BOARD) is 'pico2'.
+Using board configuration from /home/devel/pico2/pico-sdk/src/boards/include/boards/pico2.h
+Pico Platform (PICO_PLATFORM) is 'rp2350-arm-s'.
+-- Defaulting build type to 'Release' since not specified.
+Defaulting compiler (PICO_COMPILER) to 'pico_arm_cortex_m33_gcc' since not specified.
+Configuring toolchain based on PICO_COMPILER 'pico_arm_cortex_m33_gcc'
+Defaulting PICO_GCC_TRIPLE to 'arm-none-eabi'
+-- The C compiler identification is GNU 12.2.1
+-- The CXX compiler identification is GNU 12.2.1
+-- The ASM compiler identification is GNU
+-- Found assembler: /usr/bin/arm-none-eabi-gcc
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/arm-none-eabi-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/arm-none-eabi-g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+Build type is Release
+Using picotool from /usr/local/bin/picotool
+-- Found Python3: /usr/bin/python3 (found version "3.11.2") found components: Interpreter 
+TinyUSB available at /home/devel/pico2/pico-sdk/lib/tinyusb/hw/bsp/rp2040; enabling build support for USB.
+BTstack available at /home/devel/pico2/pico-sdk/lib/btstack
+cyw43-driver available at /home/devel/pico2/pico-sdk/lib/cyw43-driver
+mbedtls available at /home/devel/pico2/pico-sdk/lib/mbedtls
+lwIP available at /home/devel/pico2/pico-sdk/lib/lwip
+-- Found Git: /usr/bin/git (found version "2.39.5") 
+fatal: No names found, cannot describe anything.
+-----------------------------------------------------
+-- CMake 3.25.1
+-- Build Release / PICO
+-- USB_CONSOLE 1, using USB
+-- building for pico2, using flash file system
+-----------------------------------------------------
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/devel/pshell/build-rp2350 
+devel@pi5-80:~/pshell/build-rp2350 $ make
+[  1%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/bio.c.o
+[  2%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/cio.c.o
+[  2%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/dwt.c.o
+[  3%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/event.c.o
+[  4%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/function_list.c.o
+[  4%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/image.c.o
+[  5%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/invert.c.o
+[  6%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/j2k.c.o
+[  6%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/jp2.c.o
+[  7%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/mct.c.o
+[  8%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/mqc.c.o
+[  8%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/openjpeg.c.o
+[  9%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/opj_clock.c.o
+[ 10%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/opj_malloc.c.o
+[ 10%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/pi.c.o
+[ 11%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/rd-wr-ops.c.o
+[ 12%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/t1.c.o
+[ 12%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/t2.c.o
+[ 13%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/tcd.c.o
+[ 15%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/tgt.c.o
+[ 15%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/thread.c.o
+[ 16%] Building C object openjpeg/CMakeFiles/openjp2.dir/openjpeg-lib/dwtlift.c.o
+/home/devel/pshell/openjpeg/openjpeg-lib/dwtlift.c: In function 'lift_config':
+/home/devel/pshell/openjpeg/openjpeg-lib/dwtlift.c:1135:17: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+ 1135 |         lclip = (char *)*bufferptr;
+      |                 ^
+[ 17%] Linking C static library libopenjp2.a
+
+devel@pi5-80:~/pshell/build-rp2350 $ df
+Filesystem     1K-blocks      Used Available Use% Mounted on
+udev             4084032         0   4084032   0% /dev
+tmpfs             825248      8528    816720   2% /run
+/dev/mmcblk0p2 245384396 107067644 125833320  46% /
+tmpfs            4126176        32   4126144   1% /dev/shm
+tmpfs               5120        48      5072   1% /run/lock
+/dev/mmcblk0p1    522230     70524    451706  14% /boot/firmware
+tmpfs             825232       176    825056   1% /run/user/1000
+/dev/sda1         130924         8    130916   1% /media/devel/RP2350
+devel@pi5-80:~/pshell/build-rp2350 $ cp pshell.uf2 /media/devel/RP2350/
+devel@pi5-80:~ $ minicom myACM0
+Pico Shell - Copyright (c) 1883 Thomas Edison
+This program comes with ABSOLUTELY NO WARRANTY.
+This is free software, and you are welcome to redistribute it
+under certain conditions. See LICENSE file for details.
+
+platform: pico2, console: USB [80 X 24], filesystem: flash
+
+The flash file system appears corrupt or unformatted!
+ would you like to format it (Y/n) ?y
+
+file system formatted and mounted
+
+enter a command or hit ENTER for command list
+
+/: 
+    cat - display a text file, use -p to paginate                               
+     cc - compile & run C source file. cc -h for help                           
+     cd - change directory                                                      
+  clear - clear the screen                                                      
+     cp - copy a file                                                           
+ format - format the filesystem                                                 
+    hex - simple hexdump, use -p to paginate                                    
+     ls - list a directory, -a to show hidden files                             
+  mkdir - create a directory                                                    
+  mount - mount the filesystem                                                  
+     mv - rename a file or directory                                            
+   news - what's new in this release                                            
+   quit - shutdown the system                                                   
+ reboot - restart the system                                                    
+     rm - remove a file or directory. -r for recursive                          
+ status - display the filesystem status                                         
+    tar - manage tar archives                                                   
+ umount - unmount the filesystem                                                
+version - display pico shell's version                                          
+     vi - edit file(s) with vi                                                  
+   xget - xmodem get a file (pico->host)                                        
+   xput - xmodem put a file (host->pico)                                        
+   yget - ymodem get a file (pico->host)                                        
+   yput - ymodem put a file (host->pico)                                        
+    dwt - dwt lena_rgb_64.pgm                                                   
+    klt - in out 1                                                              
+Decoder - X Y In File                                                           
+Encoder - In File                                                               
+      # - comment line
+/: xput lena_rgb_64.bmp
+/: ls   
+12544 lena_rgb_64.bmp
+/: ls                                                                           
+                                                                                
+   12544 lena_rgb_64.bmp                                                        
+                                                                                
+/: Encoder lena_rgb_64.bmp                                                      
+ 2  lena_rgb_64.bmp                                                             
+s1 0x20003098                                                                   
+s1.dec 6                                                                        
+s1.enc 1                                                                        
+s1.TCP_DISTORATIO 60                                                            
+s1.CR 25                                                                        
+s1.flg 1                                                                        
+s1.bpp 24                                                                       
+s1.imgsz 12288                                                                  
+s1.him 64                                                                       
+s1.wim 64                                                                       
+s1.bufferptr 0x0                                                                
+                                                                                
+return of open 0                                                                
+sizeof(bitmap_header) 54                                                        
+number of header points 54                                                      
+s1.bpp 24                                                                       
+s1.imgsz 12288                                                                  
+s1.him = 64 s1.wim = 64                                                         
+hp->fileheader 0x308a4d42                                                       
+dataoffset 0x8a dataoffset 138                                                  
+offset 0x8a                                                                     
+number of offset - sizeof(bitmap_header) points 84                              
+0x0 0x0 0xff 0x0 0x0 0xff 0x0 0x0 0xff 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x42 0x47 0x 
+hp 0x2000c9f0
+
+/: ls                                                                           
+                                                                                
+   12544 lena_rgb_64.bmp                                                        
+    8064 test.j2k
+    
+ 
