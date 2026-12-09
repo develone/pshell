@@ -1,0 +1,21 @@
+This will enable use VS
+for debugprobe 
+devel@pi5-80:~ $ git clone -b test-dev https://github.com/develone/debugprobe.git
+
+git clone -b test-dev git@github.com:develone/debugprobe.git
+https://www.youtube.com/watch?v=M2HKea_PJUo
+
+				RX		TX
+			GPIO 17 GPIO 16
+					SWDIO
+USB	Pico or Pico2	GRD
+					SWCLK
+Start VS
+https://www.youtube.com/watch?v=B5rQSoOmR5w&t=16s
+devel@pi5-80:~ $ code
+				
+					3.2. Install the extension
+The extension is available in the VS Code Extensions Marketplace.
+Installation
+Launch VS Code Quick Open (Ctrl+P), paste the following command, and press enter.
+ext install raspberry-pi.raspberry-pi-pico
