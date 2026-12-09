@@ -65,7 +65,6 @@ add_library(openjp2
     ${CMAKE_CURRENT_LIST_DIR}/openjpeg-lib/dwtlift.c
     ${CMAKE_CURRENT_LIST_DIR}/openjpeg-lib/dwtlift.h
     ${CMAKE_CURRENT_LIST_DIR}/openjpeg-lib/format_defs.h
-    ${CMAKE_CURRENT_LIST_DIR}/openjpeg-lib/pi-myTTDecoder/myTTDecoder.c
     
 
 
