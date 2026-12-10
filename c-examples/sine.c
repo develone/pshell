@@ -1,5 +1,5 @@
 /* Math function test. Display a sine wave */
-
+#include <stdio.h>
 int main() {
     int angle, incr;
     for (incr = 16, angle = 0; angle <= 360; angle += incr) {
