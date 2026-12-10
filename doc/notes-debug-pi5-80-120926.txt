@@ -123,3 +123,64 @@ drwxr-xr-x  3 devel devel    4096 Dec  9 21:15 pioasm-install
 -rw-r--r--  1 devel devel    3726 Dec  9 21:15 probe_oen.pio.h
 -rw-r--r--  1 devel devel    3398 Dec  9 21:15 probe.pio.h
 
+12/10/26
+forked https://github.com/raspberrypi/openocd
+
+created test-dev branch
+
+https://github.com/develone/openocd/tree/test-dev
+devel@pi5-80:~ $ sudo apt update
+
+devel@pi5-80:~ $ sudo apt install openocd
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+openocd is already the newest version (0.12.0+rpt20250716.04ae2c329-1~bookworm).
+The following packages were automatically installed and are no longer required:
+  avahi-utils chromium-sandbox gir1.2-handy-1 gir1.2-packagekitglib-1.0
+  gir1.2-polkit-1.0 libbasicusageenvironment1 libc++1-16 libc++abi1-16
+  libcamera0.3 libgroupsock8 liblivemedia77 libunwind-16 libwlroots12
+  linux-headers-6.12.109+rpt-common-rpi linux-headers-6.12.109+rpt-rpi-2712
+  linux-headers-6.12.109+rpt-rpi-v8 linux-headers-6.12.62+rpt-common-rpi
+  linux-headers-6.12.62+rpt-rpi-2712 linux-headers-6.12.62+rpt-rpi-v8
+  linux-headers-6.12.75+rpt-common-rpi linux-headers-6.12.75+rpt-rpi-2712
+  linux-headers-6.12.75+rpt-rpi-v8 linux-headers-6.12.87+rpt-common-rpi
+  linux-headers-6.12.87+rpt-rpi-2712 linux-headers-6.12.87+rpt-rpi-v8
+  linux-headers-6.12.93+rpt-common-rpi linux-headers-6.12.93+rpt-rpi-2712
+  linux-headers-6.12.93+rpt-rpi-v8 linux-headers-6.12.96+rpt-common-rpi
+  linux-headers-6.12.96+rpt-rpi-2712 linux-headers-6.12.96+rpt-rpi-v8
+  linux-headers-6.6.51+rpt-common-rpi linux-headers-6.6.51+rpt-rpi-2712
+  linux-headers-6.6.51+rpt-rpi-v8 linux-image-6.12.109+rpt-rpi-2712
+  linux-image-6.12.109+rpt-rpi-v8 linux-image-6.12.62+rpt-rpi-2712
+  linux-image-6.12.62+rpt-rpi-v8 linux-image-6.12.75+rpt-rpi-2712
+  linux-image-6.12.75+rpt-rpi-v8 linux-image-6.12.87+rpt-rpi-2712
+  linux-image-6.12.87+rpt-rpi-v8 linux-image-6.12.93+rpt-rpi-2712
+  linux-image-6.12.93+rpt-rpi-v8 linux-image-6.12.96+rpt-rpi-2712
+  linux-image-6.12.96+rpt-rpi-v8 linux-image-6.6.51+rpt-rpi-2712
+  linux-image-6.6.51+rpt-rpi-v8 linux-kbuild-6.12.109+rpt
+  linux-kbuild-6.12.62+rpt linux-kbuild-6.12.75+rpt linux-kbuild-6.12.87+rpt
+  linux-kbuild-6.12.93+rpt linux-kbuild-6.12.96+rpt linux-kbuild-6.6.51+rpt
+  lxplug-network python3-v4l2
+Use 'sudo apt autoremove' to remove them.
+0 upgraded, 0 newly installed, 0 to remove and 1 not upgraded.
+
+devel@pi5-80:~ $ openocd -f interface/cmsis-dap.cfg -c "adapter speed 5000" -f target/rp2040.cfg
+Open On-Chip Debugger 0.12.0+dev-00519-gb6ee13720-dirty (2024-11-08-02:52)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+adapter speed: 5000 kHz
+Info : Hardware thread awareness created
+Info : Hardware thread awareness created
+Info : Listening on port 6666 for tcl connections
+Info : Listening on port 4444 for telnet connections
+Info : Using CMSIS-DAPv2 interface with VID:PID=0x2e8a:0x000c, serial=E6605838838BA92F
+Info : CMSIS-DAP: SWD supported
+Info : CMSIS-DAP: Atomic commands supported
+Info : CMSIS-DAP: Test domain timer supported
+Info : CMSIS-DAP: FW Version = 2.0.0
+Info : CMSIS-DAP: Interface Initialised (SWD)
+Info : SWCLK/TCK = 0 SWDIO/TMS = 0 TDI = 0 TDO = 0 nTRST = 0 nRESET = 1
+Info : CMSIS-DAP: Interface ready
+Info : clock speed 5000 kHz
+Error: Failed to connect multidrop rp2040.dap0
