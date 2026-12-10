@@ -1,0 +1,125 @@
+12/09/26
+
+Needed to upgrade pico-sdk & picotool
+
+devel@pi5-80:~ $ git clone https://github.com/raspberrypi/debugprobe
+
+devel@pi5-80:~ $ cd debugprobe
+
+devel@pi5-80:~/debugprobe $ git submodule update --init --recursive
+Submodule 'freertos' (https://github.com/FreeRTOS/FreeRTOS-Kernel) registered for path 'freertos'
+Cloning into '/home/devel/debugprobe/freertos'...
+Submodule path 'freertos': checked out '682f0515c984da0ef283b12e99791e5ab7b41034'
+Submodule 'ThirdParty/FreeRTOS-Kernel-Community-Supported-Ports' (https://github.com/FreeRTOS/FreeRTOS-Kernel-Community-Supported-Ports) registered for path 'freertos/portable/ThirdParty/Community-Supported-Ports'
+Submodule 'ThirdParty/FreeRTOS-Kernel-Partner-Supported-Ports' (https://github.com/FreeRTOS/FreeRTOS-Kernel-Partner-Supported-Ports) registered for path 'freertos/portable/ThirdParty/Partner-Supported-Ports'
+Cloning into '/home/devel/debugprobe/freertos/portable/ThirdParty/Community-Supported-Ports'...
+Cloning into '/home/devel/debugprobe/freertos/portable/ThirdParty/Partner-Supported-Ports'...
+Submodule path 'freertos/portable/ThirdParty/Community-Supported-Ports': checked out '8b2955f6d97bf4cd582db9f5b62d9eb1587b76d7'
+Submodule path 'freertos/portable/ThirdParty/Partner-Supported-Ports': checked out 'abc22103e1e6634b33457d4127bff1ab62f27f90'
+
+devel@pi5-80:~/debugprobe $ mkdir build-pico2
+
+devel@pi5-80:~/debugprobe $ cd build-pico2
+
+devel@pi5-80:~/debugprobe/build $ cmake -DPICO_BOARD=pico2 ../
+
+devel@pi5-80:~/pico2 $ mkdir my-2.2.0
+
+devel@pi5-80:~/pico2 $ mv pico-sdk/ my-2.2.0/
+
+devel@pi5-80:~/pico2 $ git clone -b my-2.3.0 https://github.com/develone/pico-sdk.git
+
+devel@pi5-80:~/pico2 $ cd pico-sdk/
+
+devel@pi5-80:~/pico2/pico-sdk $ git submodule update --init --recursive
+Submodule 'lib/btstack' (https://github.com/bluekitchen/btstack.git) registered for path 'lib/btstack'
+Submodule 'lib/cyw43-driver' (https://github.com/georgerobotics/cyw43-driver.git) registered for path 'lib/cyw43-driver'
+Submodule 'lib/lwip' (https://github.com/lwip-tcpip/lwip.git) registered for path 'lib/lwip'
+Submodule 'lib/mbedtls' (https://github.com/Mbed-TLS/mbedtls.git) registered for path 'lib/mbedtls'
+Submodule 'tinyusb' (https://github.com/hathach/tinyusb.git) registered for path 'lib/tinyusb'
+Cloning into '/home/devel/pico2/pico-sdk/lib/btstack'...
+Cloning into '/home/devel/pico2/pico-sdk/lib/cyw43-driver'...
+Cloning into '/home/devel/pico2/pico-sdk/lib/lwip'...
+Cloning into '/home/devel/pico2/pico-sdk/lib/mbedtls'...
+Cloning into '/home/devel/pico2/pico-sdk/lib/tinyusb'...
+Submodule path 'lib/btstack': checked out 'eb0bb8b5ea6d234ccb940313b47f7a5c3b4e20ec'
+Submodule path 'lib/cyw43-driver': checked out '055d64274b014dd7b1c2fc94d26e8a18face7124'
+Submodule path 'lib/lwip': checked out '77dcd25a72509eb83f72b033d219b1d40cd8eb95'
+Submodule path 'lib/mbedtls': checked out '0bebf8b8c7f07abe3571ded48a11aa907a1ffb20'
+Submodule 'framework' (https://github.com/Mbed-TLS/mbedtls-framework) registered for path 'lib/mbedtls/framework'
+Cloning into '/home/devel/pico2/pico-sdk/lib/mbedtls/framework'...
+Submodule path 'lib/mbedtls/framework': checked out 'dff9da04438d712f7647fd995bc90fadd0c0e2ce'
+Submodule path 'lib/tinyusb': checked out '86ad6e56c1700e85f1c5678607a762cfe3aa2f47'
+
+devel@pi5-80:~/pico2/BUILT_PICOTOOL $ git clone -b test-dev-2.3.0 https://github.com/develone/picotool.git
+
+devel@pi5-80:~/pico2/BUILT_PICOTOOL $ cd picotool/
+
+devel@pi5-80:~/pico2/BUILT_PICOTOOL/picotool $ mkdir build
+
+devel@pi5-80:~/pico2/BUILT_PICOTOOL/picotool $ cd build
+
+devel@pi5-80:~/pico2/BUILT_PICOTOOL/picotool $ cmake ../
+
+devel@pi5-80:~/pico2/BUILT_PICOTOOL/picotool/build $ sudo make install
+
+devel@pi5-80:~/debugprobe/build-pico2 $ cmake -DPICO_BOARD=pico2 ../
+
+devel@pi5-80:~/debugprobe/build-pico2 $ make
+
+devel@pi5-80:~/debugprobe/build-pico2 $ ls -la
+total 2952
+drwxr-xr-x 8 devel devel    4096 Dec  9 21:09 .
+drwxr-xr-x 8 devel devel    4096 Dec  9 21:08 ..
+-rw-r--r-- 1 devel devel    2135 Dec  9 21:08 autobaud.pio.h
+-rw-r--r-- 1 devel devel   27840 Dec  9 21:06 CMakeCache.txt
+-rw-r--r-- 1 devel devel   14786 Dec  9 21:06 CMakeDoxyfile.in
+-rw-r--r-- 1 devel devel   20369 Dec  9 21:06 CMakeDoxygenDefaults.cmake
+drwxr-xr-x 9 devel devel    4096 Dec  9 21:09 CMakeFiles
+-rw-r--r-- 1 devel devel    1772 Dec  9 21:06 cmake_install.cmake
+-rwxr-xr-x 1 devel devel   50708 Dec  9 21:09 debugprobe_on_pico2.bin
+-rw-r--r-- 1 devel devel  800637 Dec  9 21:09 debugprobe_on_pico2.dis
+-rwxr-xr-x 1 devel devel 1027084 Dec  9 21:09 debugprobe_on_pico2.elf
+-rw-r--r-- 1 devel devel  582679 Dec  9 21:09 debugprobe_on_pico2.elf.map
+-rw-r--r-- 1 devel devel  142690 Dec  9 21:09 debugprobe_on_pico2.hex
+-rw-r--r-- 1 devel devel  102400 Dec  9 21:09 debugprobe_on_pico2.uf2
+drwxr-xr-x 3 devel devel    4096 Dec  9 21:06 FREERTOS_KERNEL
+drwxr-xr-x 4 devel devel    4096 Dec  9 21:08 generated
+-rw-r--r-- 1 devel devel  190899 Dec  9 21:06 Makefile
+drwxr-xr-x 6 devel devel    4096 Dec  9 21:06 pico-sdk
+drwxr-xr-x 3 devel devel    4096 Dec  9 21:08 pioasm
+drwxr-xr-x 3 devel devel    4096 Dec  9 21:08 pioasm-install
+-rw-r--r-- 1 devel devel    3726 Dec  9 21:08 probe_oen.pio.h
+-rw-r--r-- 1 devel devel    3398 Dec  9 21:08 probe.pio.h
+
+devel@pi5-80:~/debugprobe $ mkdir build-pico
+
+devel@pi5-80:~/debugprobe $ cd build-pico
+
+devel@pi5-80:~/debugprobe/build-pico $ cmake -DPICO_BOARD=pico ../
+
+devel@pi5-80:~/debugprobe/build-pico $ ls -la
+total 3160
+drwxr-xr-x  8 devel devel    4096 Dec  9 21:15 .
+drwxr-xr-x  9 devel devel    4096 Dec  9 21:14 ..
+-rw-r--r--  1 devel devel    2135 Dec  9 21:15 autobaud.pio.h
+-rw-r--r--  1 devel devel   27129 Dec  9 21:14 CMakeCache.txt
+-rw-r--r--  1 devel devel   14786 Dec  9 21:14 CMakeDoxyfile.in
+-rw-r--r--  1 devel devel   20369 Dec  9 21:14 CMakeDoxygenDefaults.cmake
+drwxr-xr-x 10 devel devel    4096 Dec  9 21:15 CMakeFiles
+-rw-r--r--  1 devel devel    1769 Dec  9 21:14 cmake_install.cmake
+-rwxr-xr-x  1 devel devel   53492 Dec  9 21:15 debugprobe_on_pico.bin
+-rw-r--r--  1 devel devel  965830 Dec  9 21:15 debugprobe_on_pico.dis
+-rwxr-xr-x  1 devel devel 1064432 Dec  9 21:15 debugprobe_on_pico.elf
+-rw-r--r--  1 devel devel  576154 Dec  9 21:15 debugprobe_on_pico.elf.map
+-rw-r--r--  1 devel devel  150507 Dec  9 21:15 debugprobe_on_pico.hex
+-rw-r--r--  1 devel devel  107008 Dec  9 21:15 debugprobe_on_pico.uf2
+drwxr-xr-x  3 devel devel    4096 Dec  9 21:14 FREERTOS_KERNEL
+drwxr-xr-x  4 devel devel    4096 Dec  9 21:15 generated
+-rw-r--r--  1 devel devel  190360 Dec  9 21:14 Makefile
+drwxr-xr-x  6 devel devel    4096 Dec  9 21:14 pico-sdk
+drwxr-xr-x  3 devel devel    4096 Dec  9 21:15 pioasm
+drwxr-xr-x  3 devel devel    4096 Dec  9 21:15 pioasm-install
+-rw-r--r--  1 devel devel    3726 Dec  9 21:15 probe_oen.pio.h
+-rw-r--r--  1 devel devel    3398 Dec  9 21:15 probe.pio.h
+
