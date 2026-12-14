@@ -571,6 +571,7 @@ OPJ_BOOL OPJ_CALLCONV opj_set_decoded_resolution_factor(opj_codec_t *p_codec,
 
 opj_codec_t* OPJ_CALLCONV opj_create_compress(OPJ_CODEC_FORMAT p_format)
 {
+    printf("In openjpeg opj_create_compress\n");
     opj_codec_private_t *l_codec = 00;
 
     l_codec = (opj_codec_private_t*)opj_calloc(1, sizeof(opj_codec_private_t));
