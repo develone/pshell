@@ -1,0 +1,151 @@
+
+input test-files/lena_rgb_32.bmp output out.bmp
+number of header points 1 
+n 1 
+sizeof(bitmap_header) 54 
+hp->bitmapsize 3072 
+number of data points 3072 
+loop 0 data 55 data 85 
+loop 1 data 41 data 65 
+loop 2 data 75 data 117 
+loop 3 data 99 data 153 
+loop 4 data a3 data 163 
+loop 5 data c9 data 201 
+loop 6 data 70 data 112 
+loop 7 data 87 data 135 
+
+/: hex -p lena_rgb_32.bmp
+
+0000 424d8a0c 00000000 00008a00 00007c00 'BM............|.'
+
+0010 00002000 00002000 00000100 18000000 '.. ... .........'
+
+0020 0000000c 0000130b 0000130b 00000000 '................'
+
+0030 00000000 00000000 ff0000ff 0000ff00 '................'
+
+0040 00000000 00004247 52730000 00000000 '......BGRs......'
+
+0050 00000000 00000000 00000000 00000000 '................'
+
+0060 00000000 00000000 00000000 00000000 '................'
+
+0070 00000000 00000000 00000200 00000000 '................'
+
+0080 00000000 00000000 00005541 7599a3c9 '..........UAu...'
+
+0090 7087da75 8fdc4a2b 694e2565 5f376c6a 'p..u..J+iN%e_7lj'
+
+00a0 40746942 73623870 5e376f3f 2f914d4d '@tiBsb8p^7o?/.MM'
+
+number of header points 0x36 
+s1.bpp 0x18 
+s1.imgsz 0xc00 
+s1.him = 32 s1.wim = 32
+hp->fileheader 0xc8a4d42
+dataoffset 0x8a dataoffset 138
+offset 0x8a 
+number of offset - sizeof(bitmap_header) points 84 
+0x0 0x0 0xff 0x0 0x0 0xff 0x0 0x0 0xff 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x42 0x47 0x52 0x73 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0  
+hp 0x2000c6d8
+number of RGB points 3072 
+hp 0x2000c6d8 s1.bufferptr 0x2000c6d8 bufptr 0x2000c6d8 
+0x55 0x41 0x75 0x99 0xa3 0xc9 0x70 0x87 0xda 0x75 0x8f 0xdc 0x4a 0x2b 0x69 0x4e 
+hp 0x2000c6d8 
+da_x0 0 da_y0 0
+da_x1 32 da_y1 32 ff test.j2k
+In lift_config 
+struct pointer passed s 0x20003058 
+dec 6 enc 1 TCP_DISTORATIO 60 
+bpp 24 flg 1 
+him 32 wim 32 
+CR 25 imgsz 3072
+If lena_rgb_256.bmp the value displayed next should 56 
+data bufferptr 0x2000c6d8 first byte 85 
+Hello Ultibo from C!! Called by Pascal size 3072 pointer passed  2000c6d8 starting compression: 0 seconds 0 useconds 0 
+in lift_config dec 6 enc 1 distoratio 60 bpp 24 CR 25 flg 1 him wim 3232
+decomp 6 encode 1 
+In lift_config first byte 0x55
+bpp 24
+width 32 height 32 
+l_nb_tiles 1 l_data_size 3072 
+0x55 0x41 0x75
+In test_tile_encoder creating J2k
+evel@pi5-80:~/pshell/build-rp2350 $ git diff ../openjpeg/openjpeg-lib/openjpeg.c
+diff --git a/openjpeg/openjpeg-lib/openjpeg.c b/openjpeg/openjpeg-lib/openjpeg.c
+index 4e649a7..2d65f59 100644
+--- a/openjpeg/openjpeg-lib/openjpeg.c
++++ b/openjpeg/openjpeg-lib/openjpeg.c
+@@ -571,6 +571,7 @@ OPJ_BOOL OPJ_CALLCONV opj_set_decoded_resolution_factor(opj_codec_t *p_codec,
+ 
+ opj_codec_t* OPJ_CALLCONV opj_create_compress(OPJ_CODEC_FORMAT p_format)
+ {
++    printf("In openjpeg opj_create_compress\n");
+     opj_codec_private_t *l_codec = 00;
+ 
+     l_codec = (opj_codec_private_t*)opj_calloc(1, sizeof(opj_codec_private_t));
+In openjpeg opj_create_compress
+
+devel@pi5-80:~/dwtlift-pi/encode_decode $ ./Encoder lena_rgb_32.bmp 
+opening fname = lena_rgb_32.bmp  in 0x4fc7c2a0 
+hp 0x4fc7c890 *hp 0xd88a1240 
+number of header points 1 
+n 1 
+s1.wim 32 s1.him 32 
+s1.bpp 24 
+s1.imgsz 3072 
+Allocating memory for data
+s1.bufferptr 0x4fc7d8c0    
+number of data points 3072 
+loop 0 data 55 data 85 
+s1.bufferptr 0x4fc7d8c0 *s1.bufferptr 0x55 
+loop 1 data 41 data 65 
+s1.bufferptr 0x4fc7d8c1 *s1.bufferptr 0x41 
+loop 2 data 75 data 117 
+s1.bufferptr 0x4fc7d8c2 *s1.bufferptr 0x75 
+loop 3 data 99 data 153 
+s1.bufferptr 0x4fc7d8c3 *s1.bufferptr 0x99 
+loop 4 data a3 data 163 
+s1.bufferptr 0x4fc7d8c4 *s1.bufferptr 0xa3 
+loop 5 data c9 data 201 
+s1.bufferptr 0x4fc7d8c5 *s1.bufferptr 0xc9 
+loop 6 data 70 data 112 
+s1.bufferptr 0x4fc7d8c6 *s1.bufferptr 0x70 
+loop 7 data 87 data 135 
+s1.bufferptr 0x4fc7d8c7 *s1.bufferptr 0x87 
+s1,bufferptr 0x4fc7d8c0 *s1.bufferptr 0x55 
+s1 0x36a40168 
+s1.dec 6 
+s1.enc 1 
+s1.TCP_DISTORATIO 60 
+s1.CR 25 
+s1.flg 1 
+s1.bpp 24 
+s1.imgsz 3072 
+s1.him 32 
+s1.wim 32 
+s1.*bufferptr  0x4fc7d8c0 
+calling lift_config
+In lift_config 
+struct pointer passed s 0x36a40168 
+dec 6 enc 1 TCP_DISTORATIO 60 
+bpp 24 flg 1 
+him 32 wim 32 
+CR 25 imgsz 3072
+If lena_rgb_256.bmp the value displayed next should 56 
+data bufferptr 0x4fc7d8c0 first byte 85 
+Hello Ultibo from C!! Called by Pascal size 3072 pointer passed  4fc7d8c0 starting compression: 0 seconds 0 useconds 0 
+in lift_config dec 6 enc 1 distoratio 60 bpp 24 CR 25 flg 1 him wim 3232
+decomp 6 encode 1 
+In lift_config first byte 0x55
+bpp 24
+width 32 height 32 
+l_nb_tiles 1 l_data_size 3072 
+0x55 0x41 0x75
+In test_tile_encoder creating J2k
+Compression time: 5527 seconds 0 useconds 5527 starting openjpeg
+[INFO] tile number 1 / 1
+Compression time: 5236 seconds 0 useconds 5236 
+back from lift_config
+free(): invalid next size (fast)
+
