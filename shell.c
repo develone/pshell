@@ -649,12 +649,29 @@ P5
 static void
 Decoder_cmd (void)
 {
+  da_x0 = 0;
+  da_y0 = 0;
+  da_x1 = 256;
+  da_y1= 256;
+  char fff[20];  
   if (check_mount (true))
     return;
+    if(argc > 0) {
+        da_x1 = atoi(argv[1]);
+        da_y1 = atoi(argv[2]);
+         
+        printf ("agrc %d da_x1 %d da_y1 %d argv[3] %s  \n", argc,da_x1, da_y1, argv[3]);
+        //int da_x0, da_y0, da_x1, da_y1;
+        char fff[20]="test.j2k";
+        printf("fname %s \n",argv[3]);
+        printf("address of argv[3] 0x%x \n", &argv[3]);
+        strncpy(fff, argv[3], sizeof(fff) - 1);
+    }
+    printf("da_x0 = %d da_y0 = %d da_x1 = %d da_y1 = %d\n",da_x0, da_y0, da_x1, da_y1);
 
-    printf (" %d %d %d %s  \n", argc, argv[1], argv[2], argv[3]);
-    int da_x0, da_y0, da_x1, da_y1;
-    char ff[20]="test.j2k";
+    printf("*ff = 0x%x ff_in= %s\n",*fff,fff);
+
+    printf("calling decom_test\n");
     /*int n,loop;
     bitmap_header* hp;
     The values below are from the intial values set 
@@ -750,7 +767,7 @@ Decoder_cmd (void)
     da_y1= s1.wim;
     printf("da_x0 %d da_y0 %d\n",da_x0,da_y0);
     printf("da_x1 %d da_y1 %d ff %s\n",da_x1,da_y1,ff);*/
-    //lift_config(&s1);
+    
     decom_test(da_x0,da_y0,da_x1,da_y1,ff);
     //fs_file_close(&in);    
 }
@@ -803,15 +820,15 @@ Encoder_cmd (void)
     //char *outstrptr;
     /*The bitmap_header is read to obtain the offset = hp->fileheader.dataoffset*/
     hp = malloc (sizeof(bitmap_header));
-	printf("sizeof(bitmap_header) %d \n", sizeof(bitmap_header));
+	printf("sizeof(bitmap_header) 0x%x \n", sizeof(bitmap_header));
     l = sizeof(bitmap_header);
     fs_file_read (&in, hp, l);
-    printf("number of header points %d \n",l);
+    printf("number of header points 0x%x \n",l);
     
     s1.bpp = hp->bitsperpixel;
-    printf("s1.bpp %d \n", s1.bpp);
+    printf("s1.bpp 0x%x \n", s1.bpp);
     s1.imgsz = hp->bitmapsize;
-    printf("s1.imgsz %d \n",s1.imgsz);
+    printf("s1.imgsz 0x%x \n",s1.imgsz);
     s1.him = hp->height;
     s1.wim = hp->width;
     printf("s1.him = %d s1.wim = %d\n",s1.him,s1.wim);
