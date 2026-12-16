@@ -1,0 +1,196 @@
+The follow code is in hope of fixing devel@pi5-80:~/master-repos/pshell $ git diff shell.c
+diff --git a/shell.c b/shell.c
+index f1944ce..dfe52fd 100644
+--- a/shell.c
++++ b/shell.c
+@@ -489,6 +489,9 @@ rdtestj2k_cmd (void)
+      
+     for (ii = 0; ii < 10; ii++)
+         printf ("0x%x ", buf[ii]);
++    printf("\n");
++    fs_file_close (&in);
++    free(buf);
+     
+ 
+ } 
+
+devel@pi5-80:~/pshell/build-rp2350 $ git diff ../openjpeg/openjpeg-lib/openjpeg.c
+diff --git a/openjpeg/openjpeg-lib/openjpeg.c b/openjpeg/openjpeg-lib/openjpeg.c
+index 2d65f59..4dafa5b 100644
+--- a/openjpeg/openjpeg-lib/openjpeg.c
++++ b/openjpeg/openjpeg-lib/openjpeg.c
+@@ -573,20 +573,23 @@ opj_codec_t* OPJ_CALLCONV opj_create_compress(OPJ_CODEC_FORMAT p_format)
+ {
+     printf("In openjpeg opj_create_compress\n");
+     opj_codec_private_t *l_codec = 00;
+-
++    printf("In openjpeg *l_codec = 0\n");
+     l_codec = (opj_codec_private_t*)opj_calloc(1, sizeof(opj_codec_private_t));
+     if (!l_codec) {
++        printf("In openjpeg opj_calloc\n");
+         return 00;
+     }
+ 
+     l_codec->is_decompressor = 0;
+-
++    printf("In openjpeg opj_create_compress\n p_format 0x%x ",p_format);
+     switch (p_format) {
++        printf("In openjpeg opj_create_compress OPJ_CODEC_J2K\n");
+     case OPJ_CODEC_J2K:
+         l_codec->m_codec_data.m_compression.opj_encode = (OPJ_BOOL(*)(void *,
+                 struct opj_stream_private *,
+                 struct opj_event_mgr *)) opj_j2k_encode;
+-
++                
++        
+         l_codec->m_codec_data.m_compression.opj_end_compress = (OPJ_BOOL(*)(void *,
+                 struct opj_stream_private *,
+                 struct opj_event_mgr *)) opj_j2k_end_compress;
+
+devel@pi5-80:~/dwtlift-pi/encode_decode $ gdb --args ./Decoder 32 32 test.j2k
+GNU gdb (Debian 13.1-3) 13.1
+Copyright (C) 2023 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Type "show copying" and "show warranty" for details.
+This GDB was configured as "aarch64-linux-gnu".
+Type "show configuration" for configuration details.
+For bug reporting instructions, please see:
+<https://www.gnu.org/software/gdb/bugs/>.
+Find the GDB manual and other documentation resources online at:
+    <http://www.gnu.org/software/gdb/documentation/>.
+
+For help, type "help".
+Type "apropos word" to search for commands related to "word"...
+Reading symbols from ./Decoder...
+
+(gdb) b decom_test
+Breakpoint 1 at 0x5a08: file dwtlift.c, line 1369.
+(gdb) b decompress
+Breakpoint 2 at 0x4078: file dwtlift.c, line 485.
+(gdb) b opj_stream_create_default_file_stream
+Breakpoint 3 at 0x97d8: file openjpeg.c, line 967
+
+(gdb) run
+The program being debugged has been started already.
+Start it from the beginning? (y or n) y
+Starting program: /home/devel/dwtlift-pi/encode_decode/Decoder 32 32 test.j2k
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/aarch64-linux-gnu/libthread_db.so.1".
+da_x1 32 da_y1 32 
+fname test.j2k 
+address of argv[3] 0xfffff160 
+da_x0 = 0 da_y0 = 0 da_x1 = 32 da_y1 = 32
+*ff = 0x74 ff_in= test.j2k
+calling decom_test
+
+Breakpoint 1, decom_test (x0=0, y0=0, x1=32, y1=32, ff_in=0x7fffffffefb8 "test.j2k") at dwtlift.c:1369
+1369        input_file = ff_in;
+(gdb) n
+1384            printf("In decom_test called by C myTTDecoder.c %s %d %d %d %d %s\n",input_file,x0,y0,x1,y1,ff_in);
+(gdb) n
+In decom_test called by C myTTDecoder.c test.j2k 0 0 32 32 test.j2k
+1385            decompress(x0, y0, x1, y1,ff_in);
+(gdb) n
+
+Breakpoint 2, decompress (da_x0=0, da_y0=0, da_x1=32, da_y1=32, input_file=0x7fffffffefb8 "test.j2k") at dwtlift.c:485
+485         printf("In decompress\n");
+(gdb) n
+In decompress
+507                     const char *r_decompress_fn="red";
+(gdb) n
+508                     const char *g_decompress_fn="green";
+(gdb) n
+509                     const char *b_decompress_fn="blue";
+(gdb) n
+517             OPJ_UINT32 l_max_data_size = da_x1*da_y1*3;
+(gdb) n
+520             OPJ_BYTE * l_data = (OPJ_BYTE *) malloc(da_x1*da_y1*3);
+(gdb) n
+521             OPJ_BOOL l_go_on = OPJ_TRUE;
+(gdb) n
+522             OPJ_UINT32 l_nb_comps=0 ;
+(gdb) n
+527                     printf("%d %d %d %d %s l_data_size %d 0x%x \n",da_x0,da_y0,da_x1,da_y1,input_file,l_max_data_size,l_data);
+(gdb) n
+0 0 32 32 test.j2k l_data_size 3072 0x555d46b0 
+558             gettimeofday(&start, NULL);
+(gdb) n
+560             seconds  = end.tv_sec  - start.tv_sec;
+(gdb) n
+561             useconds = end.tv_usec - start.tv_usec;
+(gdb) n
+563             mtime = seconds + useconds;
+(gdb) n
+565             printf("Start decompression: %ld seconds %ld useconds %ld starting openjpeg\n", mtime,seconds, useconds);
+(gdb) n
+Start decompression: -1797833257 seconds -1797431427 useconds -401830 starting openjpeg
+566             if (! l_data) {
+(gdb) n
+570             l_stream = opj_stream_create_default_file_stream(input_file,OPJ_TRUE);
+(gdb) n
+
+Breakpoint 3, opj_stream_create_default_file_stream (fname=0x7fffffffefb8 "test.j2k", p_is_read_stream=1) at openjpeg.c:967
+967         return opj_stream_create_file_stream(fname, OPJ_J2K_STREAM_CHUNK_SIZE,(gdb) list
+962     }
+963
+964     opj_stream_t* OPJ_CALLCONV opj_stream_create_default_file_stream(
+965         const char *fname, OPJ_BOOL p_is_read_stream)
+966     {
+967         return opj_stream_create_file_stream(fname, OPJ_J2K_STREAM_CHUNK_SIZE,
+968                                              p_is_read_stream);
+969     }
+970
+971     opj_stream_t* OPJ_CALLCONV opj_stream_create_file_stream(
+
+Pico Shell - Copyright (c) 1883 Thomas Edison                                                                                    
+This program comes with ABSOLUTELY NO WARRANTY.                                                                                  
+This is free software, and you are welcome to redistribute it                                                                    
+under certain conditions. See LICENSE file for details.                                                                          
+                                                                                                                                 
+platform: pico2, console: USB [180 X 35], filesystem: flash                                                                      
+                                                                                                                                 
+The flash file system appears corrupt or unformatted!                                                                            
+ would you like to format it (Y/n) ? y                                                                                           
+
+file system formatted and mounted
+
+/: xput lena_rgb_32.bmp                                                                                                          
+C                                                                                                                                
+
+file transfered, size: 3328                                                                                                      
+
+/: Decoder lena_rgb_32.bmp 
+agrc 2 da_x1 0 da_y1 0 argv[3]   
+fname  
+address of argv[3] 0x200046a4 
+da_x0 = 0 da_y0 = 0 da_x1 = 0 da_y1 = 0
+*ff = 0xb8 ff_in= ¸7
+calling decom_test
+In decom_test called by C myTTDecoder.c test.j2k 0 0 0 0 test.j2k
+In decompress
+0 0 0 0 test.j2k l_data_size 0 0x2000c258 
+Start decompression: -808650 seconds -305 useconds -808345 starting openjpeg
+l_stream 0x0
+ERROR -> failed to create the stream from the file
+
+                                                                                                                                 
+                                                                                                
+                                                                                                                                 
+enter a command or hit ENTER for command list                                                                                    
+                                                                                                                                 
+/: xput test.j2k                                                                                                                 
+CCC                                                                                                                              
+                                                                                                                                 
+file transfered, size: 2560                                                                                                      
+                                                                                                                                 
+/: ls                                                                                                                            
+                                                                                                                                 
+    2560 test.j2k                                                                                                                
+                                                                                                                                 
+/: rdtestj2k test.j2k                                                                                                            
+test.j2k                                                                                                                         
+0                                                                                                                                
+file_size 2560 0xff 0x2000c660                                                                                                   
+0xff 0x4f 0xff 0x51 0x0 0x2f 0x0 0x0 0x0 0x0

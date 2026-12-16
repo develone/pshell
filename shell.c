@@ -489,6 +489,9 @@ rdtestj2k_cmd (void)
      
     for (ii = 0; ii < 10; ii++)
         printf ("0x%x ", buf[ii]);
+    printf("\n");
+    fs_file_close (&in);
+    free(buf);
     
 
 }    

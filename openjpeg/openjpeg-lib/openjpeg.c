@@ -573,20 +573,23 @@ opj_codec_t* OPJ_CALLCONV opj_create_compress(OPJ_CODEC_FORMAT p_format)
 {
     printf("In openjpeg opj_create_compress\n");
     opj_codec_private_t *l_codec = 00;
-
+    printf("In openjpeg *l_codec = 0\n");
     l_codec = (opj_codec_private_t*)opj_calloc(1, sizeof(opj_codec_private_t));
     if (!l_codec) {
+        printf("In openjpeg opj_calloc\n");
         return 00;
     }
 
     l_codec->is_decompressor = 0;
-
+    printf("In openjpeg opj_create_compress\n p_format 0x%x ",p_format);
     switch (p_format) {
+        printf("In openjpeg opj_create_compress OPJ_CODEC_J2K\n");
     case OPJ_CODEC_J2K:
         l_codec->m_codec_data.m_compression.opj_encode = (OPJ_BOOL(*)(void *,
                 struct opj_stream_private *,
                 struct opj_event_mgr *)) opj_j2k_encode;
-
+                
+        
         l_codec->m_codec_data.m_compression.opj_end_compress = (OPJ_BOOL(*)(void *,
                 struct opj_stream_private *,
                 struct opj_event_mgr *)) opj_j2k_end_compress;
