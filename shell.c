@@ -1,3 +1,14 @@
+/: xput test.j2k                                                                                                                 
+C                                                                                                                                
+                                                                                                                                 
+file transfered, size: 2560                                                                                                      
+                                                                                                                                 
+/: rdtestj2k test.j2k                                                                                                            
+test.j2k                                                                                                                         
+0                                                                                                                                
+file_size 2560 0xff 0x2000c660                                                                                                   
+0xff 0x4f 0xff 0x51 0x0 0x2f 0x0 0x0 0x0 0x0 
+0000 ff4fff51 002f0000 00000020 00000020 '.O.Q./..... ... ' 
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 
 /* Copyright (c) 1883 Thomas Edison - All Rights Reserved
@@ -463,6 +474,34 @@ dwt_cmd (void)
     printf("%d \n",sizeof(buffer));
     
      
+}
+
+static void
+rdtestj2k_cmd (void)
+{
+     if (check_mount (true))
+        return;
+
+
+     printf("%s\n", argv[1]);
+     lfs_file_t in;
+
+
+     printf ("%d\n", fs_file_open (&in, argv[1], LFS_O_RDONLY));
+     int l = fs_file_size (&in), charcnt = 0, charsent = 0;
+     
+     
+     
+     int ii;
+     //short int buffer[8192];
+     char *buf = malloc (l + 1);
+     fs_file_read (&in, buf, l);
+     printf("file_size %d 0x%x 0x%x\n", l, *buf,buf);
+     
+    for (ii = 0; ii < 10; ii++)
+        printf ("0x%x ", buf[ii]);
+    
+
 }    
 static void
 klt_cmd (void)
@@ -1487,7 +1526,8 @@ const cmd_t cmd_table[] = {
     {"dwt", dwt_cmd, "dwt lena_rgb_64.pgm"},
     {"klt", klt_cmd, "in out 1"},
     {"Decoder", Decoder_cmd, "X Y In File"},
-    {"Encoder", Encoder_cmd, "In File"},	
+    {"Encoder", Encoder_cmd, "In File"},
+    {"rdtestj2k", rdtestj2k_cmd, "In File"},	
     {"#",       cmnt_cmd,       "comment line"},
 	{0}
 };
