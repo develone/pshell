@@ -1,14 +1,3 @@
-/: xput test.j2k                                                                                                                 
-C                                                                                                                                
-                                                                                                                                 
-file transfered, size: 2560                                                                                                      
-                                                                                                                                 
-/: rdtestj2k test.j2k                                                                                                            
-test.j2k                                                                                                                         
-0                                                                                                                                
-file_size 2560 0xff 0x2000c660                                                                                                   
-0xff 0x4f 0xff 0x51 0x0 0x2f 0x0 0x0 0x0 0x0 
-0000 ff4fff51 002f0000 00000020 00000020 '.O.Q./..... ... ' 
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 
 /* Copyright (c) 1883 Thomas Edison - All Rights Reserved
