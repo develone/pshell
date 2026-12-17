@@ -1,0 +1,69 @@
+/: xput test.j2k                                                                                                                 
+C                                                                                                                                
+                                                                                                                                 
+file transfered, size: 2560                                                                                                      
+                                                                                                                                 
+/: xput lena_rgb_32.bmp                                                                                                          
+C                                                                                                                                
+                                                                                                                                 
+file transfered, size: 3328                                                                                                      
+                                                                                                                                 
+/: Encoder lena_rgb_32.bmp                                                                                                       
+ 2  lena_rgb_32.bmp                                                                                                              
+s1 0x20003064                                                                                                                    
+s1.dec 6                                                                                                                         
+s1.enc 1                                                                                                                         
+s1.TCP_DISTORATIO 60                                                                                                             
+s1.CR 25                                                                                                                         
+s1.flg 1 
+s1.bpp 24                                                                                                                        
+s1.imgsz 196608 
+s1.him 256 
+s1.wim 256 
+s1.bufferptr 0x0 
+
+return of open 0
+sizeof(bitmap_header) 0x36 
+number of header points 0x36 
+s1.bpp 0x18 
+s1.imgsz 0xc00 
+s1.him = 32 s1.wim = 32
+hp->fileheader 0xc8a4d42
+dataoffset 0x8a dataoffset 138
+offset 0x8a 
+number of offset - sizeof(bitmap_header) points 84 
+0x0 0x0 0xff 0x0 0x0 0xff 0x0 0x0 0xff 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x42 0x47 0x52 0x73 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0  
+hp 0x2000c6f8
+number of RGB points 3072 
+hp 0x2000c6f8 s1.bufferptr 0x2000c6f8 bufptr 0x2000c6f8 
+0x55 0x41 0x75 0x99 0xa3 0xc9 0x70 0x87 0xda 0x75 0x8f 0xdc 0x4a 0x2b 0x69 0x4e 
+hp 0x2000c6f8 
+da_x0 0 da_y0 0
+da_x1 32 da_y1 32 ff test.j2k
+In lift_config 
+struct pointer passed s 0x20003064 
+dec 6 enc 1 TCP_DISTORATIO 60 
+bpp 24 flg 1 
+him 32 wim 32 
+CR 25 imgsz 3072
+If lena_rgb_256.bmp the value displayed next should 56 
+data bufferptr 0x2000c6f8 first byte 85 
+Hello Ultibo from C!! Called by Pascal size 3072 pointer passed  2000c6f8 starting compression: 0 seconds 0 useconds 0 
+in lift_config dec 6 enc 1 distoratio 60 bpp 24 CR 25 flg 1 him wim 3232
+decomp 6 encode 1 
+In lift_config first byte 0x55
+bpp 24
+width 32 height 32 
+l_nb_tiles 1 l_data_size 3072 
+0x55 0x41 0x75
+In test_tile_encoder creating J2k
+In openjpeg opj_create_compress
+In openjpeg *l_codec = 0
+
+/: rdtestj2k test,j2k
+test
+-2
+file_size 0 0x9a 0x2000c258
+0x9a 0x96 0xde 0x6f 0x15 0xba 0xae 0xd6 0x15 0x9b
+
+
