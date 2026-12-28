@@ -803,11 +803,7 @@ int decompress(int da_x0, int da_y0, int da_x1, int da_y1,const char *input_file
         return EXIT_SUCCESS;
 }
 
-//pass ip to a routine 
-//which malloc 3 area
-//read 65536  values of red 262144 32 bit int  0xc0000424 to 0xc0040423
-//read 65536  values of green 262144 32 bit int 0xc0040424 to 0xc00c0423
-//read 65536  values of blue 262144 32 bit int
+
 int octave_write_byte(const char * fn,char * d_ptr, int sz) {
 	 
 	FILE *subfileptr;
@@ -1036,36 +1032,9 @@ printf("data bufferptr 0x%x first byte %d \n",bufferptr, *bufferptr);
 	/*from test_tile_encoder*/
 	
  
-    /*
-	r = malloc(sizeof(char)*height*width);
-	g = malloc(sizeof(char)*height*width);
-	b = malloc(sizeof(char)*height*width);
-	printf("allocating rgb 0x%x 0x%x 0x%x \n",r,g,b);	 
-	
-	for (loop=0; loop < imgsz/3; loop++) {
-			
-		*b = lclip[0];
-		lclip++;
-		b++;
-		*r = lclip[0];
-		lclip++;
-		r++;
-		*g = lclip[0];
-		lclip++;
-		g++;
-	}
-		 
-	printf("reseting pointers \n");
-	r = r - (imgsz/3);
-	g = g - (imgsz/3);
-	b = b - (imgsz/3);
-	*/
+
 	for (i=0;i<((imgsz/3));i++)	{
-		/*	
-		l_data[i] = (OPJ_BYTE)g[i];
-		l_data[i+(imgsz/3)] = (OPJ_BYTE)r[i];
-		l_data[i+(imgsz/3)*2] = (OPJ_BYTE)b[i];	
-		*/
+
 		if(i==0) printf("0x%x 0x%x 0x%x\n", lclip[0],lclip[1],lclip[2]);
 					
 		/*green from Pascal*/
@@ -1104,34 +1073,7 @@ printf("data bufferptr 0x%x first byte %d \n",bufferptr, *bufferptr);
 		if(i == 0) printf("could not write file\n");
 		}
 
-	/*
-	printf("before reset 0x%x 0x%x 0x%x \n",r,g,b); 
-	printf(" rgb 0x%x 0x%x 0x%x %d \n",r,g,b,plot);
-	if(plot == 1) {
-			
-		printf("write the files \n");
-		printf("red-out.32t, grn-out.32t, and blu-out.32t\n");
-		octave_output_file_1 = "red-out.32t";
-			 
-			
-		i = octave_write_byte(octave_output_file_1,r , width*height);
-		if(i == 0) printf("could not write file\n");
-	
-		octave_output_file_2 = "grn-out.32t";
-		//i = octave_write(octave_output_file_2, imgbm->m_green, sz);
-		i = octave_write_byte(octave_output_file_2, g, width*height);	
-		if(i == 0) printf("could not write file\n");
-	
-		octave_output_file_3 = "blu-out.32t";
-			 
-		i = octave_write_byte(octave_output_file_3, b, width*height);
-		if(i == 0) printf("could not write file\n");
-		}
-		printf("FREE rgb 0x%x 0x%x 0x%x \n",r,g,b);
-		free(r);
-		free(g);
-		free(b); 	 
- 	*/
+
 	lclip = (char *)*bufferptr;
  
  	
@@ -1336,21 +1278,7 @@ printf("data bufferptr 0x%x first byte %d \n",bufferptr, *bufferptr);
 		/*from test_tile_encoder*/
  
 	
-		/* 
-		for (loop=0; loop < imgsz/3; loop++) {
- 
-				lclip[0] = *img->m_red ;
-				lclip++;
-				img->m_red++;
-				lclip[0] = *img->m_green ;
-				lclip++;
-				img->m_green++;
-				lclip[0] = *img->m_blue ;
-				lclip++;
-				img->m_blue++;
-			 
-		}
-		*/
+
 	 
 	gettimeofday(&end, NULL);
 
