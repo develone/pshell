@@ -466,14 +466,14 @@ dwt_cmd (void)
 }
 
 static void
-rdtestj2k_cmd (void)
+rdwrtestj2k_cmd (void)
 {
      if (check_mount (true))
         return;
 
 
      printf("%s\n", argv[1]);
-     lfs_file_t in;
+     lfs_file_t in,out;
 
 
      printf ("%d\n", fs_file_open (&in, argv[1], LFS_O_RDONLY));
@@ -491,6 +491,11 @@ rdtestj2k_cmd (void)
         printf ("0x%x ", buf[ii]);
     printf("\n");
     fs_file_close (&in);
+    free(buf);
+         
+    printf ("%d \n", fs_file_open (&out, argv[2], LFS_O_WRONLY | LFS_O_CREAT));
+    fs_file_write(&out, buf, l);
+    fs_file_close (&out);
     free(buf);
     
 
@@ -1519,7 +1524,7 @@ const cmd_t cmd_table[] = {
     {"klt", klt_cmd, "in out 1"},
     {"Decoder", Decoder_cmd, "X Y In File"},
     {"Encoder", Encoder_cmd, "In File"},
-    {"rdtestj2k", rdtestj2k_cmd, "In File"},	
+    {"rdwrtestj2k", rdwrtestj2k_cmd, "In File Out File"},	
     {"#",       cmnt_cmd,       "comment line"},
 	{0}
 };
