@@ -499,7 +499,37 @@ rdwrtestj2k_cmd (void)
     free(buf);
     
 
-}    
+}  
+int lfs_octave_write_byte(const char * fn,char * d_ptr, int sz) {
+  printf("file name %s data ptr 0x%x size %d \n",fn, d_ptr,sz);  
+  lfs_file_t out;
+  char *buf = d_ptr;
+  fs_file_open (&out, fn, LFS_O_WRONLY | LFS_O_CREAT);
+  fs_file_write(&out, buf, sz);
+  fs_file_close (&out);  
+}
+
+static void
+test_octave_cmd (void)
+{
+  if (check_mount (true))
+    return;
+  printf("argv[1] %s\n", argv[1]);
+  lfs_file_t in;
+  printf ("fs_file_open %d\n", fs_file_open (&in, argv[1], LFS_O_RDONLY));
+  
+  int sz = fs_file_size (&in), charcnt = 0, charsent = 0;
+  char *buf = malloc (sz + 1);
+  fs_file_read (&in, &buf[0], sz);
+  char fn[11];
+  strcpy(fn ,argv[2]);
+  printf ("fn %d\n",fn);
+  lfs_octave_write_byte( &fn[0], &buf[0] ,  sz);
+  free(buf);
+  fs_file_close (&in);
+  
+}
+
 static void
 klt_cmd (void)
 {
@@ -1524,6 +1554,7 @@ const cmd_t cmd_table[] = {
     {"klt", klt_cmd, "in out 1"},
     {"Decoder", Decoder_cmd, "X Y In File"},
     {"Encoder", Encoder_cmd, "In File"},
+    {"test_octave", test_octave_cmd, "In File Out File"},
     {"rdwrtestj2k", rdwrtestj2k_cmd, "In File Out File"},	
     {"#",       cmnt_cmd,       "comment line"},
 	{0}
